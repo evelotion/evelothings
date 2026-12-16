@@ -3,9 +3,9 @@
  * Update kontak nyata di objek CONFIG di bawah sebelum deploy live!
  */
 const CONFIG = {
-  // Isi format internasional tanpa "+" atau "0", misal: "6281234567890"
-  // Jika dikosongkan (""), tombol order otomatis menyalin brief & membuka DM Instagram.
+  // Kosongkan whatsappNumber ("") agar order langsung mengarah ke DM Instagram @evelothings
   whatsappNumber: "",
+  instagramDmUrl: "https://ig.me/m/evelothings",
   saweriaUrl: "https://saweria.co/evelothings",
   instagramUrl: "https://www.instagram.com/evelothings/",
   youtubeUrl: "https://www.youtube.com/@Evelothings12",
@@ -71,7 +71,9 @@ const CONFIG = {
   const briefForm = document.getElementById("briefForm");
   let currentPackage = "02 · Full Official Lyric MV (Rp 450K)";
 
-  if (!CONFIG.whatsappNumber) {
+  if (CONFIG.whatsappNumber) {
+    submitBriefBtn.textContent = "Kirim Brief via WhatsApp";
+  } else {
     submitBriefBtn.textContent = "Salin Brief & Buka DM Instagram";
   }
 
@@ -117,10 +119,10 @@ const CONFIG = {
       try {
         await navigator.clipboard.writeText(msg);
       } catch {
-        // ignore clipboard restrictions in embedded preview
+        // ignore clipboard restrictions
       }
-      showToast("Brief disalin! Membuka DM Instagram @evelothings...");
-      window.open(CONFIG.instagramUrl, "_blank", "noopener,noreferrer");
+      showToast("Brief disalin! Membuka chat DM @evelothings...");
+      window.open(CONFIG.instagramDmUrl || CONFIG.instagramUrl, "_blank", "noopener,noreferrer");
     }
     closeOrderModal();
   });
