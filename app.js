@@ -1,0 +1,144 @@
+/**
+ * @evelothings — Centralized Site Config & Interactive Brief Builder
+ * Update kontak nyata di objek CONFIG di bawah sebelum deploy live!
+ */
+const CONFIG = {
+  // Isi format internasional tanpa "+" atau "0", misal: "6281234567890"
+  // Jika dikosongkan (""), tombol order otomatis menyalin brief & membuka DM Instagram.
+  whatsappNumber: "",
+  saweriaUrl: "https://saweria.co/evelothings",
+  instagramUrl: "https://www.instagram.com/evelothings/",
+  youtubeUrl: "https://www.youtube.com/@Evelothings12",
+  tiktokUrl: "https://www.tiktok.com/@evelothings",
+};
+
+(function initEvelothingsBio() {
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+  }
+
+  // Wire external URLs from CONFIG
+  document.getElementById("saweriaCtaLink").href = CONFIG.saweriaUrl;
+  document.getElementById("linkInstagram").href = CONFIG.instagramUrl;
+  document.getElementById("linkYoutube").href = CONFIG.youtubeUrl;
+  document.getElementById("linkTiktok").href = CONFIG.tiktokUrl;
+
+  // Copy page URL button
+  document.getElementById("copyBioUrlBtn").addEventListener("click", async () => {
+    const url = window.location.href.startsWith("http")
+      ? window.location.href
+      : "https://evelotion.github.io/evelothings/";
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Link bio berhasil disalin!");
+    } catch {
+      showToast(url);
+    }
+  });
+
+  // Poster Lightbox
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+
+  document.querySelectorAll(".poster-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      lightboxImg.src = btn.dataset.src;
+      lightboxImg.alt = btn.dataset.caption;
+      lightboxCaption.textContent = btn.dataset.caption;
+      lightboxModal.classList.add("is-open");
+    });
+  });
+
+  function closeLightbox() {
+    lightboxModal.classList.remove("is-open");
+  }
+  document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+  lightboxModal.addEventListener("click", (e) => {
+    if (e.target === lightboxModal) closeLightbox();
+  });
+
+  // Quick Brief Order Modal
+  const orderModal = document.getElementById("orderModal");
+  const selectedPkgLabel = document.getElementById("selectedPkgLabel");
+  const submitBriefBtn = document.getElementById("submitBriefBtn");
+  const briefForm = document.getElementById("briefForm");
+  let currentPackage = "02 · Full Official Lyric MV (Rp 450K)";
+
+  if (!CONFIG.whatsappNumber) {
+    submitBriefBtn.textContent = "Salin Brief & Buka DM Instagram";
+  }
+
+  function buildBriefMessage() {
+    const band = document.getElementById("bandName").value.trim() || "[Nama Band/Musisi]";
+    const song = document.getElementById("songTitle").value.trim() || "[Judul Lagu]";
+    const theme = document.getElementById("visualTheme").value;
+    return [
+      "Halo @evelothings! Saya mau pesan Jasa Official Lyric Video / Visualizer 2D:",
+      `• Paket: ${currentPackage}`,
+      `• Musisi/Band: ${band}`,
+      `• Judul Lagu: ${song}`,
+      `• Arah Visual: ${theme}`,
+      "Boleh info slot pengerjaan & langkah kirim file audionya?",
+    ].join("\n");
+  }
+
+  document.querySelectorAll(".pkg-card__cta").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentPackage = btn.dataset.pkg;
+      selectedPkgLabel.textContent = currentPackage;
+      orderModal.classList.add("is-open");
+      document.getElementById("bandName").focus();
+    });
+  });
+
+  function closeOrderModal() {
+    orderModal.classList.remove("is-open");
+  }
+  document.getElementById("closeOrderModal").addEventListener("click", closeOrderModal);
+  orderModal.addEventListener("click", (e) => {
+    if (e.target === orderModal) closeOrderModal();
+  });
+
+  briefForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = buildBriefMessage();
+    if (CONFIG.whatsappNumber) {
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      showToast("Membuka WhatsApp dengan brief siap kirim...");
+    } else {
+      try {
+        await navigator.clipboard.writeText(msg);
+      } catch {
+        // ignore clipboard restrictions in embedded preview
+      }
+      showToast("Brief disalin! Membuka DM Instagram @evelothings...");
+      window.open(CONFIG.instagramUrl, "_blank", "noopener,noreferrer");
+    }
+    closeOrderModal();
+  });
+
+  document.getElementById("copyBriefBtn").addEventListener("click", async () => {
+    const msg = buildBriefMessage();
+    try {
+      await navigator.clipboard.writeText(msg);
+      showToast("Teks brief berhasil disalin! Tinggal paste ke DM IG.");
+    } catch {
+      showToast("Brief siap! Silakan klik tombol utama.");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeOrderModal();
+      closeLightbox();
+    }
+  });
+})();

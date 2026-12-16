@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@evelothings — Jasa 2D Lyric Video, Visualizer &amp; Bedah Lagu</title>
+  <meta name="description" content="Official link-in-bio @evelothings: Jasa 2D Vector Lyric Video &amp; Audio-Reactive Visualizer untuk musisi/band indie, plus dukungan Saweria seri Bedah Lagu." />
+  <meta property="og:title" content="@evelothings — 2D Lyric Video, Visualizer &amp; Bedah Lagu" />
+  <meta property="og:description" content="Pesan Official Lyric Video / Visualizer 2D custom per lirik untuk musisi &amp; band indie, atau dukung seri Bedah Lagu di Saweria." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Top Registration Strip -->
+    <div class="reg-bar">
+      <span>@EVELOTHINGS // STUDIO</span>
+      <button type="button" class="reg-bar__copy" id="copyBioUrlBtn">Salin Link</button>
+    </div>
+
+    <!-- Brand Hero -->
+    <header class="hero">
+      <div class="hero__head">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="6" width="32" height="28" rx="4" stroke="#11131A" stroke-width="3" />
+            <path d="M16 14L27 20L16 26V14Z" fill="#D92B36" />
+            <line x1="8" y1="30" x2="32" y2="30" stroke="#11131A" stroke-width="2.5" />
+          </svg>
+        </div>
+        <div class="hero__titles">
+          <span class="hero__kicker">2D Vector Visuals · Indonesia</span>
+          <h1 class="hero__title">EVELOTHINGS</h1>
+        </div>
+      </div>
+      <p class="hero__bio">
+        Bikin <strong>Official Lyric Video &amp; Visualizer 2D</strong> bergaya punk zine / editorial custom per lirik untuk musisi &amp; band indie, plus seri <strong>Bedah Lagu</strong>.
+      </p>
+    </header>
+
+    <!-- Primary 2-Door Navigation (Clear Separation: Client Work vs Voluntary Saweria) -->
+    <nav class="door-stack" aria-label="Menu Utama">
+      <a href="#rate-card" class="door-btn door-btn--primary" id="doorOrderBtn">
+        <div class="door-btn__meta">
+          <span class="door-btn__tag">Untuk Musisi &amp; Band Indie</span>
+          <span class="door-btn__title">Pesan Official Lyric Video / Visualizer 2D</span>
+          <span class="door-btn__desc">Lihat Rate Card mulai Rp 150K · Preview dulu sebelum render final</span>
+        </div>
+        <span class="door-btn__arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </span>
+      </a>
+
+      <a href="#saweria-section" class="door-btn door-btn--secondary" id="doorSaweriaBtn">
+        <div class="door-btn__meta">
+          <span class="door-btn__tag">Untuk Penonton · Saweria</span>
+          <span class="door-btn__title">Traktir Kopi &amp; Titip Ide Bedah Lagu</span>
+          <span class="door-btn__desc">Dukung riset &amp; ilustrasi 2D via QRIS / GoPay / OVO / DANA</span>
+        </div>
+        <span class="door-btn__arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <!-- Portfolio Showcase (Real Works) -->
+    <section class="section" aria-labelledby="showcaseHeading">
+      <div class="section__head">
+        <h2 class="section__title" id="showcaseHeading">KARYA PILIHAN</h2>
+        <span class="section__note">Geser &amp; klik poster</span>
+      </div>
+      <div class="gallery-rail" id="galleryRail">
+        <button type="button" class="poster-item" data-src="assets/covers/bedah-01-nirimajinasi.webp" data-caption="BEDAH LAGU #01 — Dongker ft. Cholil Mahmud: Nirimajinasi">
+          <div class="poster-item__frame">
+            <img src="assets/covers/bedah-01-nirimajinasi.webp" alt="Cover Bedah Lagu #01 Nirimajinasi" loading="lazy" />
+          </div>
+          <span class="poster-item__label">Bedah Lagu · #01</span>
+          <span class="poster-item__name">Nirimajinasi</span>
+        </button>
+
+        <button type="button" class="poster-item" data-src="assets/covers/mv-08-selepas-hujan.webp" data-caption="FAN MV EP. 08 — Dongker: Lagu Selepas Hujan">
+          <div class="poster-item__frame">
+            <img src="assets/covers/mv-08-selepas-hujan.webp" alt="Cover Fan MV Lagu Selepas Hujan" loading="lazy" />
+          </div>
+          <span class="poster-item__label">Fan MV · Ep. 08</span>
+          <span class="poster-item__name">Lagu Selepas Hujan</span>
+        </button>
+
+        <button type="button" class="poster-item" data-src="assets/covers/mv-07-selamat-malam-tuhan.webp" data-caption="FAN MV EP. 07 — Dongker: Selamat Malam Tuhan">
+          <div class="poster-item__frame">
+            <img src="assets/covers/mv-07-selamat-malam-tuhan.webp" alt="Cover Fan MV Selamat Malam Tuhan" loading="lazy" />
+          </div>
+          <span class="poster-item__label">Fan MV · Ep. 07</span>
+          <span class="poster-item__name">Selamat Malam Tuhan</span>
+        </button>
+
+        <button type="button" class="poster-item" data-src="assets/covers/mv-05-kukubur-trauma.webp" data-caption="FAN MV EP. 05 — Dongker: Kukubur Trauma">
+          <div class="poster-item__frame">
+            <img src="assets/covers/mv-05-kukubur-trauma.webp" alt="Cover Fan MV Kukubur Trauma" loading="lazy" />
+          </div>
+          <span class="poster-item__label">Fan MV · Ep. 05</span>
+          <span class="poster-item__name">Kukubur Trauma</span>
+        </button>
+
+        <button type="button" class="poster-item" data-src="assets/covers/mv-06-nirimajinasi.webp" data-caption="FAN MV EP. 06 — Dongker ft. Cholil Mahmud: Nirimajinasi">
+          <div class="poster-item__frame">
+            <img src="assets/covers/mv-06-nirimajinasi.webp" alt="Cover Fan MV Nirimajinasi" loading="lazy" />
+          </div>
+          <span class="poster-item__label">Fan MV · Ep. 06</span>
+          <span class="poster-item__name">Nirimajinasi (MV)</span>
+        </button>
+
+        <button type="button" class="poster-item" data-src="assets/covers/mv-03-metafora-berpelukan.webp" data-caption="FAN MV EP. 03 — Dongker: Metafora Berpelukan">
+          <div class="poster-item__frame">
+            <img src="assets/covers/mv-03-metafora-berpelukan.webp" alt="Cover Fan MV Metafora Berpelukan" loading="lazy" />
+          </div>
+          <span class="poster-item__label">Fan MV · Ep. 03</span>
+          <span class="poster-item__name">Metafora Berpelukan</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Rate Card Packages -->
+    <section class="section" id="rate-card" aria-labelledby="rateHeading">
+      <div class="section__head">
+        <h2 class="section__title" id="rateHeading">RATE CARD JASA MV</h2>
+        <span class="section__note">Khusus Lagu Original</span>
+      </div>
+
+      <div class="pkg-list">
+        <article class="pkg-card">
+          <div class="pkg-card__top">
+            <div>
+              <div class="pkg-card__code">01 · Paket Hook / Canvas</div>
+              <h3 class="pkg-card__name">TEASER &amp; REELS VISUALIZER</h3>
+            </div>
+            <div class="pkg-card__price">Rp 150K</div>
+          </div>
+          <ul class="pkg-card__bullets">
+            <li>Durasi 15 – 45 detik (bagian Chorus / paling nampol)</li>
+            <li>Format 9:16 siap IG Reels, TikTok, Shorts &amp; Spotify Canvas</li>
+            <li>Visual 2D Zine custom + beat-reactive + lirik kinetik</li>
+          </ul>
+          <button type="button" class="pkg-card__cta" data-pkg="01 · Paket Hook / Canvas (Rp 150K)">Pilih Paket Ini</button>
+        </article>
+
+        <article class="pkg-card pkg-card--featured">
+          <div class="pkg-card__top">
+            <div>
+              <div class="pkg-card__code">02 · Paling Laris</div>
+              <h3 class="pkg-card__name">FULL OFFICIAL LYRIC MV</h3>
+            </div>
+            <div class="pkg-card__price">Rp 450K</div>
+          </div>
+          <ul class="pkg-card__bullets">
+            <li>Full lagu (2 – 4 menit), storyboard 100% custom per bait</li>
+            <li>Pilih 9:16 (Reels/TikTok) ATAU 16:9 (YouTube Official MV)</li>
+            <li>Gratis Cover Poster + File Subtitle .SRT (ID / Bilingual)</li>
+            <li>Preview Contact Sheet dulu sebelum render final (1x revisi)</li>
+          </ul>
+          <button type="button" class="pkg-card__cta" data-pkg="02 · Full Official Lyric MV (Rp 450K)">Pesan Paket Paling Laris</button>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-card__top">
+            <div>
+              <div class="pkg-card__code">03 · Paket Hemat Rilisan</div>
+              <h3 class="pkg-card__name">FULL RELEASE BUNDLE</h3>
+            </div>
+            <div class="pkg-card__price">Rp 650K</div>
+          </div>
+          <ul class="pkg-card__bullets">
+            <li>Dapat DUA rasio sekaligus: 16:9 YouTube + 9:16 Reels/TikTok</li>
+            <li>Bonus 1 Cut Teaser 30 detik + Cover Art + Subtitle .SRT</li>
+            <li>Prioritas pengerjaan cepat (2 – 3 hari kerja)</li>
+          </ul>
+          <button type="button" class="pkg-card__cta" data-pkg="03 · Paket Full Release Bundle (Rp 650K)">Pilih Paket Bundle</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Transparent 3-Step Workflow -->
+    <section class="section" aria-labelledby="flowHeading">
+      <div class="section__head">
+        <h2 class="section__title" id="flowHeading">ALUR PENGERJAAN</h2>
+        <span class="section__note">Aman &amp; Transparan</span>
+      </div>
+      <div class="steps-list">
+        <div class="step-box">
+          <div class="step-box__num">STEP 01</div>
+          <div class="step-box__title">Kirim Audio &amp; Brief</div>
+          <p class="step-box__text">Kirim file WAV/MP3 lagu original + teks lirik + arah visual yang diinginkan (DP 50%).</p>
+        </div>
+        <div class="step-box">
+          <div class="step-box__num">STEP 02</div>
+          <div class="step-box__title">Preview Contact Sheet</div>
+          <p class="step-box__text">Cek 9 panel storyboard &amp; cover sebelum full render — bebas 1x revisi arah visual.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-box__num">STEP 03</div>
+          <div class="step-box__title">Render &amp; Serah Terima</div>
+          <p class="step-box__text">Pelunasan 50%, terima paket Google Drive (MP4 HD, Cover Poster &amp; Subtitle .SRT).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voluntary Saweria Box -->
+    <section class="section" id="saweria-section" aria-labelledby="saweriaHeading">
+      <div class="section__head">
+        <h2 class="section__title" id="saweriaHeading">DUKUNG KREATOR</h2>
+        <span class="section__note">Sukarela · Non-Komersil</span>
+      </div>
+      <div class="support-strip">
+        <h3 class="support-strip__title">TRAKTIR KOPI &amp; TITIP IDE BEDAH LAGU</h3>
+        <p class="support-strip__text">
+          Suka seri <strong>Bedah Lagu</strong> &amp; ilustrasi 2D di <strong>@evelothings</strong>? Dukung riset episode berikutnya lewat Saweria dan tulis judul lagu/band favoritmu di kolom pesan sebagai inspirasi!
+        </p>
+        <a href="#" class="support-strip__btn" id="saweriaCtaLink" target="_blank" rel="noopener noreferrer">
+          Buka Saweria @evelothings
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <p class="support-strip__note">
+          *Dukungan di Saweria bersifat sukarela (non-komersil). Untuk order resmi Lyric Video/Visualizer lagu original band, gunakan tombol Rate Card di atas.
+        </p>
+      </div>
+    </section>
+
+    <!-- Social Links -->
+    <section aria-labelledby="socialHeading">
+      <div class="section__head">
+        <h2 class="section__title" id="socialHeading">KANAL RESMI</h2>
+        <span class="section__note">Tonton Full Seri</span>
+      </div>
+      <div class="social-grid">
+        <a href="#" class="social-link" id="linkInstagram" target="_blank" rel="noopener noreferrer">
+          <span class="social-link__plat">Instagram</span>
+          <span class="social-link__handle">@evelothings</span>
+        </a>
+        <a href="#" class="social-link" id="linkYoutube" target="_blank" rel="noopener noreferrer">
+          <span class="social-link__plat">YouTube</span>
+          <span class="social-link__handle">@Evelothings12</span>
+        </a>
+        <a href="#" class="social-link" id="linkTiktok" target="_blank" rel="noopener noreferrer">
+          <span class="social-link__plat">TikTok</span>
+          <span class="social-link__handle">@evelothings</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 @EVELOTHINGS · 2D VECTOR VISUALIZER &amp; BEDAH LAGU
+    </footer>
+  </main>
+
+  <!-- Quick Brief Order Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-sheet__head">
+        <div>
+          <h3 class="modal-sheet__title" id="orderModalTitle">BRIEF CEPAT ORDER</h3>
+          <div class="modal-sheet__sub" id="selectedPkgLabel">02 · Full Official Lyric MV (Rp 450K)</div>
+        </div>
+        <button type="button" class="modal-close" id="closeOrderModal" aria-label="Tutup">×</button>
+      </div>
+
+      <form id="briefForm">
+        <div class="field">
+          <label for="bandName">Nama Musisi / Band</label>
+          <input type="text" id="bandName" name="bandName" placeholder="Contoh: Raka &amp; The Waves" required />
+        </div>
+        <div class="field" style="margin-top: 10px;">
+          <label for="songTitle">Judul Lagu Original</label>
+          <input type="text" id="songTitle" name="songTitle" placeholder="Contoh: Langit Sore Jakarta" required />
+        </div>
+        <div class="field" style="margin-top: 10px;">
+          <label for="visualTheme">Arah Visual yang Diinginkan</label>
+          <select id="visualTheme" name="visualTheme">
+            <option value="Auto mengikuti cerita lirik (Lyric-Driven)">Auto mengikuti cerita lirik (Lyric-Driven)</option>
+            <option value="90s Punk Zine / Editorial Woodcut">90s Punk Zine / Editorial Woodcut</option>
+            <option value="Indie Graphic Novel / Warm Storybook">Indie Graphic Novel / Warm Storybook</option>
+            <option value="Cyberpunk / Noir / Custom Moodboard">Cyberpunk / Noir / Custom Moodboard</option>
+          </select>
+        </div>
+        <div class="modal-actions" style="margin-top: 16px;">
+          <button type="submit" class="btn-submit" id="submitBriefBtn">Kirim Brief via WhatsApp</button>
+          <button type="button" class="btn-copy-brief" id="copyBriefBtn">Salin Teks Brief (Buat DM IG)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Poster Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Preview Poster">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <button type="button" class="modal-close" id="closeLightbox" aria-label="Tutup Preview">×</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
