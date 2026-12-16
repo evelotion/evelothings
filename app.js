@@ -8,8 +8,7 @@ const CONFIG = {
   instagramDmUrl: "https://ig.me/m/evelothings",
   saweriaUrl: "https://saweria.co/evelothings",
   instagramUrl: "https://www.instagram.com/evelothings/",
-  youtubeUrl: "https://www.youtube.com/@Evelothings12",
-  tiktokUrl: "https://www.tiktok.com/@evelothings",
+  youtubeUrl: "https://www.youtube.com/@Evelothings12/shorts",
 };
 
 (function initEvelothingsBio() {
@@ -27,7 +26,6 @@ const CONFIG = {
   document.getElementById("saweriaCtaLink").href = CONFIG.saweriaUrl;
   document.getElementById("linkInstagram").href = CONFIG.instagramUrl;
   document.getElementById("linkYoutube").href = CONFIG.youtubeUrl;
-  document.getElementById("linkTiktok").href = CONFIG.tiktokUrl;
 
   // Copy page URL button
   document.getElementById("copyBioUrlBtn").addEventListener("click", async () => {
