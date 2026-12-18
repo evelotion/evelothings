@@ -1,5 +1,5 @@
 /**
- * @evelothings — Centralized Site Config & Interactive Brief Builder
+ * @evelothings — Centralized Site Config, Service Tabs & Interactive Brief Builder
  * Update kontak nyata di objek CONFIG di bawah sebelum deploy live!
  */
 const CONFIG = {
@@ -40,6 +40,35 @@ const CONFIG = {
     }
   });
 
+  // Service Tabs (Motion UI vs Lyric MV)
+  const tabs = document.querySelectorAll(".service-tab");
+  const panelMotion = document.getElementById("panelMotion");
+  const panelMv = document.getElementById("panelMv");
+  const rateNote = document.getElementById("rateNote");
+
+  function switchServiceTab(tabName) {
+    tabs.forEach((btn) => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    panelMotion.classList.toggle("is-active", tabName === "motion");
+    panelMv.classList.toggle("is-active", tabName === "mv");
+    rateNote.textContent =
+      tabName === "motion" ? "Reels · TikTok · Shorts" : "Khusus Lagu Original";
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => switchServiceTab(btn.dataset.tab));
+  });
+
+  // Hero door buttons jump to rate-card & activate matching tab
+  document.querySelectorAll("[data-jump-tab]").forEach((link) => {
+    link.addEventListener("click", () => {
+      switchServiceTab(link.dataset.jumpTab);
+    });
+  });
+
   // Poster Lightbox
   const lightboxModal = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
@@ -62,12 +91,15 @@ const CONFIG = {
     if (e.target === lightboxModal) closeLightbox();
   });
 
-  // Quick Brief Order Modal
+  // Service-Aware Quick Brief Order Modal
   const orderModal = document.getElementById("orderModal");
   const selectedPkgLabel = document.getElementById("selectedPkgLabel");
   const submitBriefBtn = document.getElementById("submitBriefBtn");
   const briefForm = document.getElementById("briefForm");
-  let currentPackage = "02 · Full Official Lyric MV (Rp 450K)";
+  const motionFields = document.getElementById("motionFields");
+  const mvFields = document.getElementById("mvFields");
+  let currentService = "motion";
+  let currentPackage = "02 · Retainer Bulanan 8 Video Motion (Rp 1,2 JT/bln)";
 
   if (CONFIG.whatsappNumber) {
     submitBriefBtn.textContent = "Kirim Brief via WhatsApp";
@@ -75,7 +107,33 @@ const CONFIG = {
     submitBriefBtn.textContent = "Salin Brief & Buka DM Instagram";
   }
 
+  function configureModalService(service) {
+    currentService = service === "mv" ? "mv" : "motion";
+    const isMotion = currentService === "motion";
+    motionFields.style.display = isMotion ? "block" : "none";
+    mvFields.style.display = isMotion ? "none" : "block";
+
+    document.getElementById("clientName").required = isMotion;
+    document.getElementById("clientNiche").required = isMotion;
+    document.getElementById("bandName").required = !isMotion;
+    document.getElementById("songTitle").required = !isMotion;
+  }
+
   function buildBriefMessage() {
+    if (currentService === "motion") {
+      const client = document.getElementById("clientName").value.trim() || "[Nama / Brand / IG]";
+      const mode = document.getElementById("motionMode").value;
+      const niche = document.getElementById("clientNiche").value.trim() || "[Topik / Niche]";
+      return [
+        "Halo @evelothings! Saya tertarik pesan Jasa Video Talking-Head Motion / Explainer:",
+        `• Paket: ${currentPackage}`,
+        `• Nama / Akun: ${client}`,
+        `• Mode Video: ${mode}`,
+        `• Niche / Topik: ${niche}`,
+        "Boleh info slot pengerjaan & contoh preview-nya?",
+      ].join("\n");
+    }
+
     const band = document.getElementById("bandName").value.trim() || "[Nama Band/Musisi]";
     const song = document.getElementById("songTitle").value.trim() || "[Judul Lagu]";
     const theme = document.getElementById("visualTheme").value;
@@ -92,9 +150,14 @@ const CONFIG = {
   document.querySelectorAll(".pkg-card__cta").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentPackage = btn.dataset.pkg;
+      configureModalService(btn.dataset.service || "motion");
       selectedPkgLabel.textContent = currentPackage;
       orderModal.classList.add("is-open");
-      document.getElementById("bandName").focus();
+      if (currentService === "motion") {
+        document.getElementById("clientName").focus();
+      } else {
+        document.getElementById("bandName").focus();
+      }
     });
   });
 
@@ -141,4 +204,7 @@ const CONFIG = {
       closeLightbox();
     }
   });
+
+  // Init default tab state
+  switchServiceTab("motion");
 })();

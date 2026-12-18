@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@evelothings — Jasa 2D Lyric Video, Visualizer &amp; Bedah Lagu</title>
-  <meta name="description" content="Official link-in-bio @evelothings: Jasa 2D Vector Lyric Video &amp; Audio-Reactive Visualizer untuk musisi/band indie, plus dukungan Saweria seri Bedah Lagu." />
-  <meta property="og:title" content="@evelothings — 2D Lyric Video, Visualizer &amp; Bedah Lagu" />
-  <meta property="og:description" content="Pesan Official Lyric Video / Visualizer 2D custom per lirik untuk musisi &amp; band indie, atau dukung seri Bedah Lagu di Saweria." />
+  <title>@evelothings — Jasa Video Talking-Head Motion, Lyric Video &amp; Visualizer</title>
+  <meta name="description" content="Official link-in-bio @evelothings: Jasa Edit Video Talking-Head Motion &amp; Faceless Explainer clean UI untuk founder/kreator/UMKM, plus Official Lyric Video &amp; Visualizer 2D." />
+  <meta property="og:title" content="@evelothings — Jasa Talking-Head Motion &amp; 2D Lyric Visualizer" />
+  <meta property="og:description" content="Pesan Jasa Video Talking-Head Motion / Faceless Explainer mulai Rp 175K atau Retainer Bulanan, serta Official Lyric Video 2D untuk musisi indie." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23F2EAD8'/%3E%3Crect x='5' y='7' width='30' height='26' rx='4' fill='none' stroke='%2311131A' stroke-width='3'/%3E%3Cpath d='M16 14L27 20L16 26V14Z' fill='%23D92B36'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
   <main class="page-shell">
     <!-- Top Registration Strip -->
     <div class="reg-bar">
-      <span>@EVELOTHINGS // STUDIO</span>
+      <span>@EVELOTHINGS // MOTION STUDIO</span>
       <button type="button" class="reg-bar__copy" id="copyBioUrlBtn">Salin Link</button>
     </div>
 
@@ -33,22 +33,33 @@
           </svg>
         </div>
         <div class="hero__titles">
-          <span class="hero__kicker">2D Vector Visuals · Indonesia</span>
+          <span class="hero__kicker">Motion UI &amp; 2D Visual Studio · ID</span>
           <h1 class="hero__title">EVELOTHINGS</h1>
         </div>
       </div>
       <p class="hero__bio">
-        Bikin <strong>Official Lyric Video &amp; Visualizer 2D</strong> bergaya punk zine / editorial custom per lirik untuk musisi &amp; band indie, plus seri <strong>Bedah Lagu</strong>.
+        Bikin <strong>Video Talking-Head Motion &amp; Faceless Explainer</strong> bergaya clean UI untuk founder, dokter, coach &amp; UMKM, plus <strong>Official Lyric Video 2D</strong> untuk musisi indie.
       </p>
     </header>
 
-    <!-- Primary 2-Door Navigation (Clear Separation: Client Work vs Voluntary Saweria) -->
+    <!-- Primary 3-Door Navigation -->
     <nav class="door-stack" aria-label="Menu Utama">
-      <a href="#rate-card" class="door-btn door-btn--primary" id="doorOrderBtn">
+      <a href="#rate-card" class="door-btn door-btn--primary" id="doorMotionBtn" data-jump-tab="motion">
+        <div class="door-btn__meta">
+          <span class="door-btn__tag">Untuk Founder, Kreator, Dokter &amp; UMKM</span>
+          <span class="door-btn__title">Jasa Video Talking-Head Motion &amp; Explainer</span>
+          <span class="door-btn__desc">Clean Motion UI · Mulai Rp 175K atau Retainer Bulanan · Free Preview</span>
+        </div>
+        <span class="door-btn__arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </span>
+      </a>
+
+      <a href="#rate-card" class="door-btn door-btn--mv" id="doorMvBtn" data-jump-tab="mv">
         <div class="door-btn__meta">
           <span class="door-btn__tag">Untuk Musisi &amp; Band Indie</span>
           <span class="door-btn__title">Pesan Official Lyric Video / Visualizer 2D</span>
-          <span class="door-btn__desc">Lihat Rate Card mulai Rp 150K · Preview dulu sebelum render final</span>
+          <span class="door-btn__desc">Gaya Punk Zine / Editorial Custom per Lirik · Mulai Rp 150K</span>
         </div>
         <span class="door-btn__arrow" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
@@ -58,7 +69,7 @@
       <a href="#saweria-section" class="door-btn door-btn--secondary" id="doorSaweriaBtn">
         <div class="door-btn__meta">
           <span class="door-btn__tag">Untuk Penonton · Saweria</span>
-          <span class="door-btn__title">Traktir Kopi &amp; Titip Ide Bedah Lagu</span>
+          <span class="door-btn__title">Traktir Kopi &amp; Titip Ide Konten</span>
           <span class="door-btn__desc">Dukung riset &amp; ilustrasi 2D via QRIS / GoPay / OVO / DANA</span>
         </div>
         <span class="door-btn__arrow" aria-hidden="true">
@@ -74,6 +85,14 @@
         <span class="section__note">Geser &amp; klik poster</span>
       </div>
       <div class="gallery-rail" id="galleryRail">
+        <button type="button" class="poster-item" data-src="assets/covers/motion-01-showcase.webp" data-caption="TALKING-HEAD MOTION — Clean Editorial UI &amp; Kinetic Caption Showcase">
+          <div class="poster-item__frame">
+            <img src="assets/covers/motion-01-showcase.webp" alt="Cover Talking-Head Motion Showcase" loading="lazy" />
+          </div>
+          <span class="poster-item__label">Motion UI · Baru</span>
+          <span class="poster-item__name">Talking-Head Motion</span>
+        </button>
+
         <button type="button" class="poster-item" data-src="assets/covers/bedah-01-nirimajinasi.webp" data-caption="BEDAH LAGU #01 — Dongker ft. Cholil Mahmud: Nirimajinasi">
           <div class="poster-item__frame">
             <img src="assets/covers/bedah-01-nirimajinasi.webp" alt="Cover Bedah Lagu #01 Nirimajinasi" loading="lazy" />
@@ -124,62 +143,140 @@
       </div>
     </section>
 
-    <!-- Rate Card Packages -->
+    <!-- Tabbed Rate Card Section -->
     <section class="section" id="rate-card" aria-labelledby="rateHeading">
       <div class="section__head">
-        <h2 class="section__title" id="rateHeading">RATE CARD JASA MV</h2>
-        <span class="section__note">Khusus Lagu Original</span>
+        <h2 class="section__title" id="rateHeading">RATE CARD STUDIO</h2>
+        <span class="section__note" id="rateNote">Pilih Kategori</span>
       </div>
 
-      <div class="pkg-list">
-        <article class="pkg-card">
-          <div class="pkg-card__top">
-            <div>
-              <div class="pkg-card__code">01 · Paket Hook / Canvas</div>
-              <h3 class="pkg-card__name">TEASER &amp; REELS VISUALIZER</h3>
-            </div>
-            <div class="pkg-card__price">Rp 150K</div>
-          </div>
-          <ul class="pkg-card__bullets">
-            <li>Durasi 15 – 45 detik (bagian Chorus / paling nampol)</li>
-            <li>Format 9:16 siap IG Reels, TikTok, Shorts &amp; Spotify Canvas</li>
-            <li>Visual 2D Zine custom + beat-reactive + lirik kinetik</li>
-          </ul>
-          <button type="button" class="pkg-card__cta" data-pkg="01 · Paket Hook / Canvas (Rp 150K)">Pilih Paket Ini</button>
-        </article>
+      <div class="service-tabs" role="tablist" aria-label="Kategori Layanan">
+        <button type="button" class="service-tab is-active" role="tab" aria-selected="true" data-tab="motion" id="tabMotion">
+          Motion UI &amp; Explainer
+        </button>
+        <button type="button" class="service-tab" role="tab" aria-selected="false" data-tab="mv" id="tabMv">
+          Lyric MV &amp; Visualizer
+        </button>
+      </div>
 
-        <article class="pkg-card pkg-card--featured">
-          <div class="pkg-card__top">
-            <div>
-              <div class="pkg-card__code">02 · Paling Laris</div>
-              <h3 class="pkg-card__name">FULL OFFICIAL LYRIC MV</h3>
+      <!-- TAB 1: TALKING-HEAD MOTION & FACELESS EXPLAINER -->
+      <div class="tab-panel is-active" id="panelMotion" role="tabpanel" aria-labelledby="tabMotion">
+        <div class="pkg-list">
+          <article class="pkg-card">
+            <div class="pkg-card__top">
+              <div>
+                <div class="pkg-card__code">01 · Paket Test / Satuan</div>
+                <h3 class="pkg-card__name">TALKING-HEAD MOTION</h3>
+              </div>
+              <div class="pkg-card__price-wrap">
+                <span class="pkg-card__strike">Rp 250K</span>
+                <div class="pkg-card__price">Rp 175K</div>
+                <span class="pkg-card__unit">per video · 45–60 dtk</span>
+              </div>
             </div>
-            <div class="pkg-card__price">Rp 450K</div>
-          </div>
-          <ul class="pkg-card__bullets">
-            <li>Full lagu (2 – 4 menit), storyboard 100% custom per bait</li>
-            <li>Pilih 9:16 (Reels/TikTok) ATAU 16:9 (YouTube Official MV)</li>
-            <li>Gratis Cover Poster + File Subtitle .SRT (ID / Bilingual)</li>
-            <li>Preview Contact Sheet dulu sebelum render final (1x revisi)</li>
-          </ul>
-          <button type="button" class="pkg-card__cta" data-pkg="02 · Full Official Lyric MV (Rp 450K)">Pesan Paket Paling Laris</button>
-        </article>
+            <ul class="pkg-card__bullets">
+              <li>Pilih <strong>Real Speaker</strong> (edit video ngomong asli) ATAU <strong>Faceless Host</strong> (tanpa tampil kamera)</li>
+              <li>Clean motion-graphics UI cards + PiP bulat + Split-Screen 50/50 + kinetic caption per kata</li>
+              <li>SFX UI halus (0% musik copyright-safe) + gratis Cover 9:16 &amp; file subtitle .SRT</li>
+              <li>Preview 9-panel Contact Sheet sebelum full render (1× revisi)</li>
+            </ul>
+            <button type="button" class="pkg-card__cta" data-service="motion" data-pkg="01 · Talking-Head Motion Satuan (Rp 175K)">Pesan Paket Test Ini</button>
+          </article>
 
-        <article class="pkg-card">
-          <div class="pkg-card__top">
-            <div>
-              <div class="pkg-card__code">03 · Paket Hemat Rilisan</div>
-              <h3 class="pkg-card__name">FULL RELEASE BUNDLE</h3>
+          <article class="pkg-card pkg-card--featured-motion">
+            <div class="pkg-card__top">
+              <div>
+                <div class="pkg-card__code">02 · Paling Laris · Hemat 25%</div>
+                <h3 class="pkg-card__name">RETAINER BULANAN (8 VIDEO)</h3>
+              </div>
+              <div class="pkg-card__price-wrap">
+                <span class="pkg-card__strike">Rp 1,6 JT</span>
+                <div class="pkg-card__price">Rp 1,2 JT</div>
+                <span class="pkg-card__unit">Rp 150K / video · 8 video/bln</span>
+              </div>
             </div>
-            <div class="pkg-card__price">Rp 650K</div>
-          </div>
-          <ul class="pkg-card__bullets">
-            <li>Dapat DUA rasio sekaligus: 16:9 YouTube + 9:16 Reels/TikTok</li>
-            <li>Bonus 1 Cut Teaser 30 detik + Cover Art + Subtitle .SRT</li>
-            <li>Prioritas pengerjaan cepat (2 – 3 hari kerja)</li>
-          </ul>
-          <button type="button" class="pkg-card__cta" data-pkg="03 · Paket Full Release Bundle (Rp 650K)">Pilih Paket Bundle</button>
-        </article>
+            <ul class="pkg-card__bullets">
+              <li>8 video Reels/TikTok/Shorts per bulan (2 video/minggu) konsisten palet warna brand kamu</li>
+              <li>Bebas mix Talking-Head asli &amp; Faceless Explainer (tetap aktif posting meski sibuk syuting)</li>
+              <li>Optimasi hook 0–3 detik + kinetic caption + SFX UI + Cover 9:16 siap upload</li>
+              <li>Prioritas antrean render &amp; revisi cepat (24–48 jam per video)</li>
+            </ul>
+            <button type="button" class="pkg-card__cta" data-service="motion" data-pkg="02 · Retainer Bulanan 8 Video Motion (Rp 1,2 JT/bln)">Ambil Slot Retainer Bulanan</button>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-card__top">
+              <div>
+                <div class="pkg-card__code">03 · Khusus Iklan &amp; Landing Page</div>
+                <h3 class="pkg-card__name">MICRO-VSL / BRAND EXPLAINER</h3>
+              </div>
+              <div class="pkg-card__price-wrap">
+                <div class="pkg-card__price">Rp 450K</div>
+                <span class="pkg-card__unit">60–90 dtk · Meta/TikTok Ads</span>
+              </div>
+            </div>
+            <ul class="pkg-card__bullets">
+              <li>Dirancang khusus untuk iklan berbayar (Meta/TikTok Ads) atau VSL Landing Page (Lynk.id/Scalev)</li>
+              <li>Struktur konversi lengkap: Hook Masalah → Data Counter → Solusi Checklist → Animasi Klik CTA</li>
+              <li>Bonus <strong>2 variasi Hook 3 detik pertama</strong> untuk A/B testing performa iklan</li>
+            </ul>
+            <button type="button" class="pkg-card__cta" data-service="motion" data-pkg="03 · Micro-VSL / Brand Explainer (Rp 450K)">Pesan Paket VSL / Ads</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB 2: OFFICIAL LYRIC MV & VISUALIZER 2D -->
+      <div class="tab-panel" id="panelMv" role="tabpanel" aria-labelledby="tabMv">
+        <div class="pkg-list">
+          <article class="pkg-card">
+            <div class="pkg-card__top">
+              <div>
+                <div class="pkg-card__code">01 · Paket Hook / Canvas</div>
+                <h3 class="pkg-card__name">TEASER &amp; REELS VISUALIZER</h3>
+              </div>
+              <div class="pkg-card__price">Rp 150K</div>
+            </div>
+            <ul class="pkg-card__bullets">
+              <li>Durasi 15 – 45 detik (bagian Chorus / paling nampol)</li>
+              <li>Format 9:16 siap IG Reels, TikTok, Shorts &amp; Spotify Canvas</li>
+              <li>Visual 2D Zine custom + beat-reactive + lirik kinetik</li>
+            </ul>
+            <button type="button" class="pkg-card__cta" data-service="mv" data-pkg="01 · Paket Hook / Canvas (Rp 150K)">Pilih Paket Ini</button>
+          </article>
+
+          <article class="pkg-card pkg-card--featured">
+            <div class="pkg-card__top">
+              <div>
+                <div class="pkg-card__code">02 · Paling Laris</div>
+                <h3 class="pkg-card__name">FULL OFFICIAL LYRIC MV</h3>
+              </div>
+              <div class="pkg-card__price">Rp 450K</div>
+            </div>
+            <ul class="pkg-card__bullets">
+              <li>Full lagu (2 – 4 menit), storyboard 100% custom per bait</li>
+              <li>Pilih 9:16 (Reels/TikTok) ATAU 16:9 (YouTube Official MV)</li>
+              <li>Gratis Cover Poster + File Subtitle .SRT (ID / Bilingual)</li>
+              <li>Preview Contact Sheet dulu sebelum render final (1× revisi)</li>
+            </ul>
+            <button type="button" class="pkg-card__cta" data-service="mv" data-pkg="02 · Full Official Lyric MV (Rp 450K)">Pesan Paket Paling Laris</button>
+          </article>
+
+          <article class="pkg-card">
+            <div class="pkg-card__top">
+              <div>
+                <div class="pkg-card__code">03 · Paket Hemat Rilisan</div>
+                <h3 class="pkg-card__name">FULL RELEASE BUNDLE</h3>
+              </div>
+              <div class="pkg-card__price">Rp 650K</div>
+            </div>
+            <ul class="pkg-card__bullets">
+              <li>Dapat DUA rasio sekaligus: 16:9 YouTube + 9:16 Reels/TikTok</li>
+              <li>Bonus 1 Cut Teaser 30 detik + Cover Art + Subtitle .SRT</li>
+              <li>Prioritas pengerjaan cepat (2 – 3 hari kerja)</li>
+            </ul>
+            <button type="button" class="pkg-card__cta" data-service="mv" data-pkg="03 · Paket Full Release Bundle (Rp 650K)">Pilih Paket Bundle</button>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -192,18 +289,18 @@
       <div class="steps-list">
         <div class="step-box">
           <div class="step-box__num">STEP 01</div>
-          <div class="step-box__title">Kirim Audio &amp; Brief</div>
-          <p class="step-box__text">Kirim file WAV/MP3 lagu original + teks lirik + arah visual yang diinginkan (DP 50%).</p>
+          <div class="step-box__title">Kirim Bahan &amp; Brief</div>
+          <p class="step-box__text">Kirim video mentah / topik / file lagu + warna brand yang diinginkan (DP 50%).</p>
         </div>
         <div class="step-box">
           <div class="step-box__num">STEP 02</div>
           <div class="step-box__title">Preview Contact Sheet</div>
-          <p class="step-box__text">Cek 9 panel storyboard &amp; cover sebelum full render — bebas 1x revisi arah visual.</p>
+          <p class="step-box__text">Cek 9 panel storyboard &amp; cover sebelum full render — bebas 1× revisi arah visual.</p>
         </div>
         <div class="step-box">
           <div class="step-box__num">STEP 03</div>
           <div class="step-box__title">Render &amp; Serah Terima</div>
-          <p class="step-box__text">Pelunasan 50%, terima paket Google Drive (MP4 HD, Cover Poster &amp; Subtitle .SRT).</p>
+          <p class="step-box__text">Pelunasan 50%, terima paket Google Drive (MP4 HD, Cover 9:16 &amp; Subtitle .SRT).</p>
         </div>
       </div>
     </section>
@@ -215,16 +312,16 @@
         <span class="section__note">Sukarela · Non-Komersil</span>
       </div>
       <div class="support-strip">
-        <h3 class="support-strip__title">TRAKTIR KOPI &amp; TITIP IDE BEDAH LAGU</h3>
+        <h3 class="support-strip__title">TRAKTIR KOPI &amp; TITIP IDE KONTEN</h3>
         <p class="support-strip__text">
-          Suka seri <strong>Bedah Lagu</strong> &amp; ilustrasi 2D di <strong>@evelothings</strong>? Dukung riset episode berikutnya lewat Saweria dan tulis judul lagu/band favoritmu di kolom pesan sebagai inspirasi!
+          Suka seri <strong>Bedah Lagu</strong> &amp; eksperimen visual 2D/motion di <strong>@evelothings</strong>? Dukung riset episode berikutnya lewat Saweria dan tulis ide topik/lagu favoritmu di kolom pesan!
         </p>
         <a href="#" class="support-strip__btn" id="saweriaCtaLink" target="_blank" rel="noopener noreferrer">
           Buka Saweria @evelothings
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
         </a>
         <p class="support-strip__note">
-          *Dukungan di Saweria bersifat sukarela (non-komersil). Untuk order resmi Lyric Video/Visualizer lagu original band, gunakan tombol Rate Card di atas.
+          *Dukungan di Saweria bersifat sukarela (non-komersil). Untuk order resmi Jasa Motion UI atau Lyric Video, gunakan tombol Rate Card di atas.
         </p>
       </div>
     </section>
@@ -248,39 +345,63 @@
     </section>
 
     <footer class="footer">
-      © 2026 @EVELOTHINGS · 2D VECTOR VISUALIZER &amp; BEDAH LAGU
+      © 2026 @EVELOTHINGS · MOTION UI &amp; 2D VISUAL STUDIO
     </footer>
   </main>
 
-  <!-- Quick Brief Order Modal -->
+  <!-- Quick Brief Order Modal (Service-Aware: Motion UI or Lyric MV) -->
   <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
     <div class="modal-sheet">
       <div class="modal-sheet__head">
         <div>
           <h3 class="modal-sheet__title" id="orderModalTitle">BRIEF CEPAT ORDER</h3>
-          <div class="modal-sheet__sub" id="selectedPkgLabel">02 · Full Official Lyric MV (Rp 450K)</div>
+          <div class="modal-sheet__sub" id="selectedPkgLabel">02 · Retainer Bulanan 8 Video Motion (Rp 1,2 JT/bln)</div>
         </div>
         <button type="button" class="modal-close" id="closeOrderModal" aria-label="Tutup">×</button>
       </div>
 
       <form id="briefForm">
-        <div class="field">
-          <label for="bandName">Nama Musisi / Band</label>
-          <input type="text" id="bandName" name="bandName" placeholder="Contoh: Raka &amp; The Waves" required />
+        <!-- Fields for Motion UI -->
+        <div id="motionFields">
+          <div class="field">
+            <label for="clientName">Nama / Brand / Akun IG</label>
+            <input type="text" id="clientName" name="clientName" placeholder="Contoh: dr. Raka / @namabrand" />
+          </div>
+          <div class="field" style="margin-top: 10px;">
+            <label for="motionMode">Mode Video yang Diinginkan</label>
+            <select id="motionMode" name="motionMode">
+              <option value="Edit Video Ngomong Asli (Real Speaker)">Edit Video Ngomong Asli (Real Speaker)</option>
+              <option value="Faceless Explainer (Tanpa Tampil Kamera)">Faceless Explainer (Tanpa Tampil Kamera)</option>
+              <option value="Kombinasi Keduanya / Konsultasi Dulu">Kombinasi Keduanya / Konsultasi Dulu</option>
+            </select>
+          </div>
+          <div class="field" style="margin-top: 10px;">
+            <label for="clientNiche">Niche / Topik Konten</label>
+            <input type="text" id="clientNiche" name="clientNiche" placeholder="Contoh: Kesehatan, Keuangan, Properti, Suplemen, Bisnis..." />
+          </div>
         </div>
-        <div class="field" style="margin-top: 10px;">
-          <label for="songTitle">Judul Lagu Original</label>
-          <input type="text" id="songTitle" name="songTitle" placeholder="Contoh: Langit Sore Jakarta" required />
+
+        <!-- Fields for Lyric MV -->
+        <div id="mvFields" style="display: none;">
+          <div class="field">
+            <label for="bandName">Nama Musisi / Band</label>
+            <input type="text" id="bandName" name="bandName" placeholder="Contoh: Raka &amp; The Waves" />
+          </div>
+          <div class="field" style="margin-top: 10px;">
+            <label for="songTitle">Judul Lagu Original</label>
+            <input type="text" id="songTitle" name="songTitle" placeholder="Contoh: Langit Sore Jakarta" />
+          </div>
+          <div class="field" style="margin-top: 10px;">
+            <label for="visualTheme">Arah Visual yang Diinginkan</label>
+            <select id="visualTheme" name="visualTheme">
+              <option value="Auto mengikuti cerita lirik (Lyric-Driven)">Auto mengikuti cerita lirik (Lyric-Driven)</option>
+              <option value="90s Punk Zine / Editorial Woodcut">90s Punk Zine / Editorial Woodcut</option>
+              <option value="Indie Graphic Novel / Warm Storybook">Indie Graphic Novel / Warm Storybook</option>
+              <option value="Cyberpunk / Noir / Custom Moodboard">Cyberpunk / Noir / Custom Moodboard</option>
+            </select>
+          </div>
         </div>
-        <div class="field" style="margin-top: 10px;">
-          <label for="visualTheme">Arah Visual yang Diinginkan</label>
-          <select id="visualTheme" name="visualTheme">
-            <option value="Auto mengikuti cerita lirik (Lyric-Driven)">Auto mengikuti cerita lirik (Lyric-Driven)</option>
-            <option value="90s Punk Zine / Editorial Woodcut">90s Punk Zine / Editorial Woodcut</option>
-            <option value="Indie Graphic Novel / Warm Storybook">Indie Graphic Novel / Warm Storybook</option>
-            <option value="Cyberpunk / Noir / Custom Moodboard">Cyberpunk / Noir / Custom Moodboard</option>
-          </select>
-        </div>
+
         <div class="modal-actions" style="margin-top: 16px;">
           <button type="submit" class="btn-submit" id="submitBriefBtn">Salin Brief &amp; Buka DM Instagram</button>
           <button type="button" class="btn-copy-brief" id="copyBriefBtn">Salin Teks Brief Saja</button>

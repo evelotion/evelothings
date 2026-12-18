@@ -16,6 +16,8 @@
   --yellow: #f4c430;
   --yellow-hover: #ffd44d;
   --crimson: #d92b36;
+  --emerald: #10b981;
+  --emerald-dark: #0a6847;
   --line-subtle: rgba(242, 234, 216, 0.14);
   --line-strong: rgba(242, 234, 216, 0.28);
 
@@ -29,6 +31,7 @@
   --shadow-xerox: 5px 5px 0px #000000;
   --shadow-yellow: 5px 5px 0px var(--yellow);
   --shadow-crimson: 5px 5px 0px var(--crimson);
+  --shadow-emerald: 5px 5px 0px var(--emerald);
 }
 
 *,
@@ -206,15 +209,33 @@ button {
 .door-btn--primary {
   background-color: var(--paper);
   color: var(--ink-dark);
-  box-shadow: var(--shadow-yellow);
+  box-shadow: var(--shadow-emerald);
 }
 
 .door-btn--primary:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0px var(--yellow);
+  box-shadow: 7px 7px 0px var(--emerald);
 }
 
 .door-btn--primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--emerald);
+}
+
+.door-btn--mv {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid rgba(244, 196, 48, 0.42);
+  box-shadow: var(--shadow-yellow);
+}
+
+.door-btn--mv:hover {
+  background-color: var(--bg-elevated);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px var(--yellow);
+}
+
+.door-btn--mv:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0px var(--yellow);
 }
@@ -252,11 +273,15 @@ button {
 }
 
 .door-btn--primary .door-btn__tag {
-  color: var(--crimson);
+  color: var(--emerald-dark);
+}
+
+.door-btn--mv .door-btn__tag {
+  color: var(--yellow);
 }
 
 .door-btn--secondary .door-btn__tag {
-  color: var(--yellow);
+  color: var(--text-muted);
 }
 
 .door-btn__title {
@@ -281,6 +306,11 @@ button {
 
 .door-btn--primary .door-btn__arrow {
   background-color: var(--ink-dark);
+  color: var(--emerald);
+}
+
+.door-btn--mv .door-btn__arrow {
+  background-color: rgba(244, 196, 48, 0.14);
   color: var(--yellow);
 }
 
@@ -380,6 +410,53 @@ button {
   line-height: 1.25;
 }
 
+/* Rate Card Service Tabs */
+.service-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 5px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+}
+
+.service-tab {
+  padding: 11px 10px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: background-color 0.16s ease, color 0.16s ease;
+  text-align: center;
+}
+
+.service-tab:hover {
+  color: var(--paper);
+}
+
+.service-tab.is-active {
+  background-color: var(--paper);
+  color: var(--ink-dark);
+  box-shadow: 3px 3px 0px var(--emerald);
+}
+
+.service-tab[data-tab="mv"].is-active {
+  box-shadow: 3px 3px 0px var(--yellow);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
 /* Rate Card Packages */
 .pkg-list {
   display: flex;
@@ -409,6 +486,13 @@ button {
   box-shadow: var(--shadow-crimson);
 }
 
+.pkg-card--featured-motion {
+  background-color: var(--paper);
+  color: var(--ink-dark);
+  border-color: var(--paper);
+  box-shadow: var(--shadow-emerald);
+}
+
 .pkg-card__top {
   display: flex;
   align-items: flex-start;
@@ -430,12 +514,30 @@ button {
   color: var(--crimson);
 }
 
+.pkg-card--featured-motion .pkg-card__code {
+  color: var(--emerald-dark);
+}
+
 .pkg-card__name {
   font-family: var(--font-display);
   font-size: 28px;
   letter-spacing: 0.04em;
   line-height: 1;
   font-weight: 400;
+}
+
+.pkg-card__price-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.pkg-card__strike {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-decoration: line-through;
+  opacity: 0.6;
 }
 
 .pkg-card__price {
@@ -446,6 +548,14 @@ button {
   white-space: nowrap;
 }
 
+.pkg-card__unit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
 .pkg-card__bullets {
   list-style: none;
   display: flex;
@@ -454,26 +564,31 @@ button {
   font-size: 14px;
 }
 
-.pkg-card:not(.pkg-card--featured) .pkg-card__bullets {
+.pkg-card:not(.pkg-card--featured):not(.pkg-card--featured-motion) .pkg-card__bullets {
   color: var(--text-muted);
 }
 
 .pkg-card__bullets li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  position: relative;
+  padding-left: 20px;
 }
 
 .pkg-card__bullets li::before {
   content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
   font-family: var(--font-mono);
   font-weight: 700;
   color: var(--yellow);
-  flex-shrink: 0;
 }
 
 .pkg-card--featured .pkg-card__bullets li::before {
   color: var(--crimson);
+}
+
+.pkg-card--featured-motion .pkg-card__bullets li::before {
+  color: var(--emerald-dark);
 }
 
 .pkg-card__cta {
@@ -498,13 +613,23 @@ button {
   color: #ffffff;
 }
 
-.pkg-card:not(.pkg-card--featured) .pkg-card__cta {
+.pkg-card--featured-motion .pkg-card__cta {
+  background-color: var(--ink-dark);
+  color: #6ee7b7;
+}
+
+.pkg-card--featured-motion .pkg-card__cta:hover {
+  background-color: var(--emerald-dark);
+  color: #ffffff;
+}
+
+.pkg-card:not(.pkg-card--featured):not(.pkg-card--featured-motion) .pkg-card__cta {
   background-color: var(--bg-elevated);
   color: var(--paper);
   border: 1px solid var(--line-strong);
 }
 
-.pkg-card:not(.pkg-card--featured) .pkg-card__cta:hover {
+.pkg-card:not(.pkg-card--featured):not(.pkg-card--featured-motion) .pkg-card__cta:hover {
   background-color: var(--yellow);
   color: var(--ink-dark);
   border-color: var(--yellow);
@@ -854,6 +979,9 @@ button {
   }
   .pkg-card__top {
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
+  }
+  .pkg-card__price-wrap {
+    align-items: flex-start;
   }
 }
